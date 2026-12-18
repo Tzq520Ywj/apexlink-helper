@@ -1,0 +1,56 @@
+[package]
+name = "apexlink-helper"
+version = "1.0.10"
+description = "极衡助手 ApexLink Helper"
+authors = ["ApexLink"]
+edition = "2021"
+rust-version = "1.77"
+default-run = "apexlink-helper"
+
+[lib]
+name = "apexlink_helper_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+serde_json = "1"
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+tauri-plugin-updater = "2"
+tauri-plugin-process = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["time", "rt", "macros"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "gzip"] }
+toml_edit = "0.22"
+serde_yaml = "0.9"
+sha2 = "0.10"
+chrono = { version = "0.4", features = ["serde"] }
+thiserror = "2"
+keyring = { version = "3", features = ["windows-native"] }
+which = "7"
+dirs = "6"
+aes-gcm = "0.10"
+hmac = "0.12"
+getrandom = "0.2"
+zeroize = { version = "1", features = ["derive"] }
+ed25519-dalek = { version = "2", default-features = false, features = ["std", "fast"] }
+zip = { version = "2", default-features = false, features = ["deflate"] }
+base64 = "0.22"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+webpki-roots = "1"
+x509-parser = "0.16"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = "symbols"
+debug = false
+overflow-checks = false

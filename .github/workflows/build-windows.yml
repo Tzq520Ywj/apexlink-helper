@@ -1,0 +1,80 @@
+name: 构建 Windows 安装包
+
+# 推送到 main、打 v* 标签、发 Pull Request 或手动触发时，在 Windows 上构建 NSIS 安装包。
+# 无签名私钥也能构建：未配置 TAURI_SIGNING_PRIVATE_KEY 时自动关闭 updater 签名产物。
+# brand.config.json 不进仓库：未提供 BRAND_CONFIG_JSON 时用 brand.config.example.json 兜底。
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: 拉取代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: 安装 Rust（stable，MSVC）
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: 缓存 Rust 构建
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      # 官方/自有品牌构建：把 brand.config.json 全文存进仓库 Secrets 的
+      # BRAND_CONFIG_JSON，构建时写回本地；未配置则复制 example 占位配置兜底。
+      # 注意：Secrets 内容不要打印到日志。
+      - name: 准备品牌配置（缺失时用 example 兜底）
+        shell: pwsh
+        env:
+          BRAND_CONFIG_JSON: ${{ secrets.BRAND_CONFIG_JSON }}
+        run: |
+          if (-not [string]::IsNullOrWhiteSpace($env:BRAND_CONFIG_JSON)) {
+            Set-Content -Path brand.config.json -Value $env:BRAND_CONFIG_JSON -Encoding utf8
+            Write-Host "已从 Secrets 写入 brand.config.json"
+          } elseif (-not (Test-Path brand.config.json)) {
+            Copy-Item brand.config.example.json brand.config.json
+            Write-Host "未提供真实品牌配置，已用 brand.config.example.json（占位域名 example.com）兜底"
+          }
+
+      - name: 安装前端依赖
+        run: npm ci
+
+      # 有签名私钥：正常构建并生成 updater 签名产物（.sig）。
+      # 无签名私钥：用 --config 覆盖关闭 createUpdaterArtifacts，只出安装包，不报错。
+      - name: 构建 Tauri 应用（NSIS 安装包）
+        shell: pwsh
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: |
+          if (-not [string]::IsNullOrWhiteSpace($env:TAURI_SIGNING_PRIVATE_KEY)) {
+            Write-Host "检测到更新签名私钥，构建带签名产物"
+            npm run tauri:build
+          } else {
+            Write-Host "未配置更新签名私钥，关闭 updater 签名产物后构建"
+            npm run tauri:build -- --config '{"bundle":{"createUpdaterArtifacts":false}}'
+          }
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: 上传安装包产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-nsis-installer
+          path: |
+            src-tauri/target/release/bundle/nsis/*-setup.exe
+            src-tauri/target/release/bundle/nsis/*.sig
+          if-no-files-found: error

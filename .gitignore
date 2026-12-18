@@ -1,0 +1,40 @@
+# 依赖与构建产物
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+*.log
+.DS_Store
+Thumbs.db
+
+# 真实品牌配置（含自有域名与 security 段）：只存本地，绝不进仓库。
+# 官方/第三方构建前请自备 brand.config.json；仓库只保留 brand.config.example.json。
+# 缺失时构建脚本会自动回退到 brand.config.example.json（占位域名 example.com）。
+brand.config.json
+
+# 签名私钥与密钥文件：只存本地离线目录或 CI Secrets，绝不进仓库
+*.key
+*.pem
+*.p12
+*.pfx
+updater.key*
+config-signing-private*
+request-signing-key*
+*-private.pem
+private*.pem
+
+# 环境变量与本地备份
+.env
+.env.*
+!.env.example
+backups/
+*.bak
+*.backup
+
+# 内部资料，不进公开仓库（同步清单含个人路径，安全方案含防御细节）
+SYNC-MANIFEST.md
+OPEN-SOURCE.md
+安全加固清单.md
+界面重做要求.md
+界面设计稿.html
+docs/站点侧安全加固方案.md

@@ -1,0 +1,26 @@
+{
+  "brand": {
+    "productName": "Your Helper",
+    "productNameEn": "Your Helper",
+    "companyName": "Example Inc.",
+    "officialZoneLabel": "Official",
+    "supportName": "AI Support",
+    "defaultSupportModel": "gpt-4o-mini",
+    "logoMark": "/apexlink-mark.svg",
+    "logoHorizontal": "/apexlink-horizontal.svg",
+    "mascotBlack": "/mascot-black.png",
+    "mascotWhite": "/mascot-white.png"
+  },
+  "endpoints": {
+    "consoleHost": "console.example.com",
+    "apiHost": "api.example.com",
+    "fallbackApiHost": "fallback.example.com",
+    "updatePath": "/your-helper",
+    "remoteConfigUrl": "https://console.example.com/your-helper/config-signed.json",
+    "updaterUrl": "https://console.example.com/your-helper/updater.json"
+  },
+  "security": {
+    "configSigningPublicKeyHex": "",
+    "requestSigningSaltHex": ""
+  }
+}

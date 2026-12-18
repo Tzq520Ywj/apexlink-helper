@@ -1,0 +1,55 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "极衡助手",
+  "version": "1.0.10",
+  "identifier": "top.apexlink.helper",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "极衡助手 ApexLink Helper",
+        "width": 1120,
+        "height": 740,
+        "minWidth": 940,
+        "minHeight": 640,
+        "center": true,
+        "decorations": true,
+        "devtools": false,
+        "backgroundColor": "#eef0f3",
+        "resizable": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: asset: http://asset.localhost; connect-src 'self' ipc: http://ipc.localhost https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'self' https://challenges.cloudflare.com; media-src 'none'; font-src 'self'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": ["icons/icon.ico"],
+    "resources": ["resources/**/*"],
+    "createUpdaterArtifacts": true,
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": ["SimpChinese"],
+        "displayLanguageSelector": false
+      }
+    },
+    "shortDescription": "极衡科技 API 一键接入",
+    "longDescription": "极衡助手把 Codex 与 Claude Code 一键接入极衡科技 API 中转站，全程不碰终端、不手改配置。"
+  },
+  "plugins": {
+    "updater": {
+      "endpoints": [
+        "https://api.jishuakeji.top/apexlink-helper/updater.json"
+      ],
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDdCQ0EyMDlDRjNEQUY5REMKUldUYytkcnpuQ0RLZTVvaVhSSGt3UVA1L2VQZWl2NTUvdkJIQkkvOFdtNFVzL0NQT29GRmg3QVoK"
+    }
+  }
+}

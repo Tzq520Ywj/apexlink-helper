@@ -1,0 +1,42 @@
+[
+  {
+    "id": "context7",
+    "name": "Context7 文档查询",
+    "description": "按库名查询最新官方文档与代码示例，写代码前核对 API 用法。",
+    "command": "npx",
+    "args": ["-y", "@upstash/context7-mcp"],
+    "env": {}
+  },
+  {
+    "id": "playwright",
+    "name": "Playwright 浏览器",
+    "description": "让模型操作真实浏览器：打开页面、点击、填表、截图与读取页面内容。",
+    "command": "npx",
+    "args": ["-y", "@playwright/mcp@latest"],
+    "env": {}
+  },
+  {
+    "id": "memory",
+    "name": "Memory 知识记忆",
+    "description": "基于本地文件的知识图谱，跨会话保存项目事实与偏好。",
+    "command": "npx",
+    "args": ["-y", "@modelcontextprotocol/server-memory"],
+    "env": {}
+  },
+  {
+    "id": "sequential-thinking",
+    "name": "Sequential Thinking 分步推理",
+    "description": "把复杂问题拆成可回退的多步思考，适合方案设计与排障。",
+    "command": "npx",
+    "args": ["-y", "@modelcontextprotocol/server-sequential-thinking"],
+    "env": {}
+  },
+  {
+    "id": "filesystem",
+    "name": "Filesystem 文件访问",
+    "description": "在指定目录内读写文件（默认用户主目录，可在配置里改成具体项目目录）。",
+    "command": "npx",
+    "args": ["-y", "@modelcontextprotocol/server-filesystem", "{home}"],
+    "env": {}
+  }
+]
